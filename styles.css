@@ -115,16 +115,7 @@ p{margin:.5em 0}
   text-align:center;
   margin:.4em 0 1em;
 }
-html[data-theme="light"] .greeting{
-  margin:.2em 0 .9em;
-  font-size:1.05em;
-  font-weight:700;
-  color:var(--gold);
-  text-align:center;
-  line-height:1.7;
-}
-.greeting:focus{outline:none}
-.title-box{background:#fff}
+html[data-theme="light"] .title-box{background:#fff}
 .lead{color:var(--muted);margin-bottom:1.1em}
 .hint,.meta,.note{color:var(--muted);font-size:.92em}
 .note{margin-top:1.4em}

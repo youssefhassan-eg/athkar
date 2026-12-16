@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أذكاري</title>
+<meta name="description" content="تطبيق أذكار بسيط: أذكار الصباح والمساء وأذكار النوم، بعداد يحفظ تقدمك، ويعمل بدون إنترنت.">
+<meta name="theme-color" content="#0f5132">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أذكاري">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="bar">
+  <a class="brand" href="#/" aria-label="أذكاري، الصفحة الرئيسية">
+    <img src="./icons/icon-192.png" alt="" width="28" height="28" aria-hidden="true">
+    <span>أذكاري</span>
+  </a>
+  <nav class="bar-nav" aria-label="تنقل رئيسي">
+    <a class="bar-link" href="#/settings">الإعدادات</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section id="view-home" class="view">
+    <h1 id="home-title">أذكاري</h1>
+    <p class="lead">أذكار الصباح والمساء وأذكار النوم، بعداد يحفظ تقدمك على جهازك، ويعمل بدون إنترنت.</p>
+    <div id="home-sections" class="cards"></div>
+    <p class="note" id="home-note"></p>
+  </section>
+
+  <section id="view-section" class="view" hidden>
+    <p class="crumbs"><a href="#/" id="section-back">كل الأقسام</a></p>
+    <h1 id="section-title"></h1>
+    <p class="hint" id="section-hint"></p>
+    <ul class="list" id="section-list"></ul>
+    <p class="actions"><button type="button" class="btn btn-quiet" id="section-reset">تصفير عدادات هذا القسم</button></p>
+  </section>
+
+  <section id="view-dhikr" class="view" hidden>
+    <p class="crumbs"><a href="#/" id="dhikr-back">رجوع</a></p>
+    <h1 id="dhikr-title"></h1>
+    <p class="meta" id="dhikr-meta"></p>
+    <p class="dhikr-text" id="dhikr-text"></p>
+    <div class="counter">
+      <p class="status" id="dhikr-status"></p>
+      <progress id="dhikr-progress" max="1" value="0" aria-hidden="true"></progress>
+      <button type="button" class="count-btn" id="dhikr-count" aria-label="أضف ذكرًا">
+        <span id="dhikr-number" aria-hidden="true">0</span>
+      </button>
+      <p class="counter-hint" id="dhikr-counter-hint">اضغط الزر بعد كل ذكر، والعدد بيتحفظ تلقائيًا.</p>
+      <div class="row">
+        <button type="button" class="btn btn-quiet" id="dhikr-reset">تصفير العداد</button>
+        <a class="btn" id="dhikr-next" href="#/">الذكر التالي</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view" hidden>
+    <p class="crumbs"><a href="#/">رجوع إلى الأقسام</a></p>
+    <h1>الإعدادات</h1>
+
+    <section class="card" aria-labelledby="set-display">
+      <h2 id="set-display">العرض</h2>
+      <fieldset class="group">
+        <legend>الوضع الليلي</legend>
+        <label class="choice"><input type="radio" name="theme" value="auto"> حسب إعداد الجهاز</label>
+        <label class="choice"><input type="radio" name="theme" value="light"> فاتح دائمًا</label>
+        <label class="choice"><input type="radio" name="theme" value="dark"> غامق دائمًا</label>
+      </fieldset>
+      <div class="group">
+        <p class="group-label" id="font-label">حجم الخط</p>
+        <p class="font-row" role="group" aria-labelledby="font-label">
+          <button type="button" class="btn btn-quiet" id="font-dec" aria-label="تصغير حجم الخط">أ−</button>
+          <span class="font-value" id="font-value" aria-live="off">100%</span>
+          <button type="button" class="btn btn-quiet" id="font-inc" aria-label="تكبير حجم الخط">أ+</button>
+        </p>
+        <p><button type="button" class="btn btn-quiet" id="font-reset">إرجاع الخط للحجم الافتراضي</button></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="set-open">
+      <h2 id="set-open">الفتح والتشغيل</h2>
+      <fieldset class="group">
+        <legend>القسم اللي يفتح مع التشغيل</legend>
+        <label class="choice"><input type="radio" name="startSection" value="ask"> شاشة الأقسام</label>
+        <label class="choice"><input type="radio" name="startSection" value="me"> أذكار الصباح والمساء</label>
+        <label class="choice"><input type="radio" name="startSection" value="sl"> أذكار النوم</label>
+      </fieldset>
+    </section>
+
+    <section class="card" aria-labelledby="set-counters">
+      <h2 id="set-counters">العدادات</h2>
+      <p class="hint">العدادات محفوظة على جهازك ده بس. التصفير بيرجّع كل الأرقام من الأول.</p>
+      <p><button type="button" class="btn btn-warn" id="reset-all">إعادة ضبط كل العدادات</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="set-about">
+      <h2 id="set-about">عن التطبيق</h2>
+      <p>نسخة تجريبية. المحتوى الحالي مبدئي لحد ما توصل قائمة الأذكار النهائية.</p>
+      <p class="hint">النصوص من «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني.</p>
+      <p class="hint">بيانات محفوظة على جهازك فقط، ومفيش أي إرسال لأي مكان.</p>
+      <p class="hint" id="about-version"></p>
+    </section>
+  </section>
+
+</main>
+
+<div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

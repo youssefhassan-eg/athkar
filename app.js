@@ -14,7 +14,7 @@
     tasbih: 'athkar.tasbih.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.5';
+  var BUILD = '1.6';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -198,10 +198,10 @@
 
   /* ---------- الترحيب ---------- */
   function greetingText(h) {
-    if (h >= 5 && h < 12) return 'صباح الخير يا هنادي';
-    if (h >= 12 && h < 18) return 'أهلاً هنادي، مساء الخير';
-    if (h >= 18 && h < 23) return 'يا هلا هنادي، وذكر هادي في آخر اليوم';
-    return 'سهرة هادية يا هنادي';
+    if (h >= 5 && h < 12) return 'صباح الخير يا هنا';
+    if (h >= 12 && h < 18) return 'أهلاً هنا، مساء الخير';
+    if (h >= 18 && h < 23) return 'يا هلا هنا، وذكر هادي في آخر اليوم';
+    return 'سهرة هادية يا هنا';
   }
   function renderGreeting() {
     var el = $('greeting');

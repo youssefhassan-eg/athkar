@@ -15,7 +15,7 @@
     speed: 'athkar.speed.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.8';
+  var BUILD = '1.9';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -231,6 +231,7 @@
 
   function syncPlayButtons() {
     Array.prototype.forEach.call(document.querySelectorAll('.play-btn'), function (b) {
+      if (b.disabled) return;
       var on = playState.id && b.dataset.id === playState.id && audioEl && !audioEl.paused;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.setAttribute('aria-label', on ? 'إيقاف الصوت' : 'تشغيل الصوت');

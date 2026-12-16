@@ -15,7 +15,7 @@
     speed: 'athkar.speed.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.9';
+  var BUILD = '2.0';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -701,7 +701,17 @@
 
   window.addEventListener('hashchange', route);
 
+  /* ---------- الإعلانات ---------- */
+  function applyAds() {
+    var cfg = window.ATHKAR_CONFIG || {};
+    var slot = $('ad-slot');
+    if (!slot) return;
+    if (cfg.adsEnabled === true) slot.hidden = false;
+    else slot.hidden = true;
+  }
+
   /* ---------- بدء ---------- */
+  applyAds();
   applyTheme(theme);
   applyScale(scale);
   drawTasbih();

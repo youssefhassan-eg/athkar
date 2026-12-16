@@ -78,6 +78,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   border-bottom:1px solid var(--border);
 }
 .brand{font-weight:700;letter-spacing:.2px}
+.bar-link{color:var(--accent);text-decoration:none;font-weight:600;padding:.4em .6em;border-radius:10px}
+.bar-link:hover{background:var(--surface-2)}
 .gear{
   display:inline-flex;align-items:center;justify-content:center;
   width:2.6em;height:2.6em;border-radius:999px;
@@ -121,6 +123,26 @@ html[data-theme="light"] .title-box{background:#fff}
 .note{margin-top:1.4em}
 .crumbs{margin:.2em 0 .8em;font-size:.95em}
 .crumbs a{color:var(--accent)}
+
+/* مكان الإعلان — ارتفاع محجوز مسبقًا عشان الصفحة ما تنطش */
+.ad-slot{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100px;
+  margin:0 0 1em;
+  border:1px dashed var(--border);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.03);
+  color:var(--muted);
+  font-size:.85em;
+}
+.ad-slot[hidden]{display:none}
+.ad-slot-label{opacity:.7}
+
+/* صفحة سياسة الخصوصية */
+.doc-body{max-width:var(--max);margin:0 auto;padding:1em 1em 3em}
+.doc ul{padding-inline-start:1.3em;margin:.4em 0}
+.doc li{margin:.3em 0}
+.doc .card{background:var(--surface);color:var(--text)}
 
 /* الكروت */
 .cards{display:grid;gap:.9em}

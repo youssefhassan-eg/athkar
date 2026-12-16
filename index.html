@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أذكاري">
-<link rel="stylesheet" href="./styles.css?v=1.8">
+<link rel="stylesheet" href="./styles.css?v=1.10">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -35,6 +35,11 @@
     <p class="greeting" id="greeting" tabindex="-1"></p>
     <div class="title-box"><h1>أذكاري</h1></div>
     <p class="lead">أذكار الصباح والمساء وأذكار النوم، بعدادات بتحفظ تقدمك، وبتشتغل بدون إنترنت.</p>
+    <!-- مكان الإعلان: مخفي ومخفي عن قارئ الشاشة لحد ما adsEnabled تبقى true في config.js -->
+    <div class="ad-slot" id="ad-slot" hidden aria-hidden="true" role="presentation">
+      <!-- كود شبكة الإعلانات بيتحط هنا وقت التفعيل. مفيش أي سكربت أو طلب شبكة دلوقتي. -->
+      <span class="ad-slot-label">مساحة إعلان</span>
+    </div>
     <div id="home-sections" class="cards"></div>
     <p class="note" id="home-summary"></p>
   </section>
@@ -161,6 +166,7 @@
       <p>نسخة تجريبية. المحتوى الحالي مبدئي لحد ما توصل قائمة الأذكار النهائية.</p>
       <p class="hint">النصوص من «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني.</p>
       <p class="hint">مفيش أي إرسال لأي مكان، وكل حاجة على جهازك.</p>
+      <p><a href="./privacy.html">سياسة الخصوصية</a></p>
       <p class="hint" id="about-version"></p>
     </section>
   </section>
@@ -193,7 +199,8 @@
 <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <audio id="player" preload="none"></audio>
+<script src="./config.js?v=1"></script>
 <script src="./data.js?v=1.9"></script>
-<script src="./app.js?v=2.0"></script>
+<script src="./app.js?v=2.1"></script>
 </body>
 </html>

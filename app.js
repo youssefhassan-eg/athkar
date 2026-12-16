@@ -14,7 +14,7 @@
     tasbih: 'athkar.tasbih.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.3';
+  var BUILD = '1.4';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -70,6 +70,13 @@
     if (n >= 3 && n <= 10) return n + ' مرات';
     return n + ' مرة';
   }
+  function repeatLine(item) {
+    var n = item.repeat;
+    if (n === 1) return 'مرة واحدة';
+    if (n === 2) return 'يتكرر مرتين';
+    if (n >= 3 && n <= 10) return 'يتكرر ' + n + ' مرات';
+    return 'يتكرر ' + n + ' مرة';
+  }
   function stripTashkeel(s) {
     return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\s{2,}/g, ' ').trim();
   }
@@ -119,17 +126,19 @@
       h.textContent = item.title;
       a.appendChild(h);
     }
+
+    var rep = document.createElement('span');
+    rep.className = 'dhikr-repeat';
+    var repText = repeatLine(item);
+    if (item.repeatNote) repText += ' — ' + item.repeatNote;
+    if (isDone(item)) repText += ' — تم';
+    rep.textContent = repText;
+    a.appendChild(rep);
+
     var p = document.createElement('span');
     p.className = 'dhikr-preview';
     p.textContent = previewOf(item);
     a.appendChild(p);
-
-    var m = document.createElement('span');
-    m.className = 'dhikr-meta';
-    var meta = 'الذكر ' + item.n + ' — يُقال ' + countLabel(item.repeat);
-    if (isDone(item)) meta += ' — تم';
-    m.textContent = meta;
-    a.appendChild(m);
 
     var actions = document.createElement('div');
     actions.className = 'card-actions';
@@ -189,10 +198,10 @@
 
   /* ---------- الترحيب ---------- */
   function greetingText(h) {
-    if (h >= 5 && h < 12) return 'صباح الخير، ربنا يبارك في يومك';
-    if (h >= 12 && h < 18) return 'مساء الخير، يومك طيب';
-    if (h >= 18 && h < 23) return 'مساء الخير، وذكر هادي في آخر اليوم';
-    return 'سهرة هادية، وذكر خفيف على القلب';
+    if (h >= 5 && h < 12) return 'صباح الخير يا هنادي';
+    if (h >= 12 && h < 18) return 'أهلاً هنادي، مساء الخير';
+    if (h >= 18 && h < 23) return 'يا هلا هنادي، وذكر هادي في آخر اليوم';
+    return 'سهرة هادية يا هنادي';
   }
   function renderGreeting() {
     var el = $('greeting');
@@ -278,7 +287,7 @@
     document.title = (item.title || ('الذكر ' + item.n)) + ' — أذكاري';
     $('dhikr-title').textContent = item.title || ('الذكر ' + item.n);
 
-    var meta = s.title + (entry.group && entry.group.title ? ' — ' + entry.group.title : '') + ' — يُقال ' + countLabel(item.repeat);
+    var meta = repeatLine(item) + ' — ' + s.title + (entry.group && entry.group.title ? ' — ' + entry.group.title : '');
     if (item.repeatNote) meta += ' (' + item.repeatNote + ')';
     $('dhikr-meta').textContent = meta;
 

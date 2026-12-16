@@ -1,11 +1,11 @@
 /* أذكاري — خدمة العمل بدون إنترنت */
-var CACHE = 'athkar-v5';
+var CACHE = 'athkar-v6';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=1.1',
-  './app.js?v=1.1',
-  './data.js?v=1.1',
+  './styles.css?v=1.3',
+  './app.js?v=1.3',
+  './data.js?v=1.3',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

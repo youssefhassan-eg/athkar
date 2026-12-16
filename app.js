@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var DATA = window.ADHKAR || { sections: [] };
+  var DATA = window.ADHKAR || { sections: [], waqf: [] };
   var K = {
     progress: 'athkar.progress.v1',
     favs: 'athkar.favs.v1',
@@ -10,10 +10,11 @@
     theme: 'athkar.theme.v1',
     start: 'athkar.startTab.v1',
     tashkeel: 'athkar.tashkeel.v1',
+    waqf: 'athkar.waqf.v1',
     tasbih: 'athkar.tasbih.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.1';
+  var BUILD = '1.2';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -33,12 +34,34 @@
   var theme = read(K.theme, 'dark') || 'dark';
   var startTab = read(K.start, 'home') || 'home';
   var tashkeel = read(K.tashkeel, true);
+  var waqf = read(K.waqf, false);
 
   var today = new Date().toISOString().slice(0, 10);
   if (stats.date !== today) { stats.date = today; stats.today = 0; save(K.stats, stats); }
 
   var live = $('live');
   var current = null;
+
+  /* ---------- فهرسة ---------- */
+  var FLAT = [];
+  DATA.sections.forEach(function (s) {
+    (s.groups || []).forEach(function (g) {
+      (g.items || []).forEach(function (it) { FLAT.push({ item: it, section: s, group: g }); });
+    });
+  });
+  function byId(id) {
+    for (var i = 0; i < FLAT.length; i++) if (FLAT[i].item.id === id) return FLAT[i];
+    return null;
+  }
+  function sectionById(id) {
+    for (var i = 0; i < DATA.sections.length; i++) if (DATA.sections[i].id === id) return DATA.sections[i];
+    return null;
+  }
+  function sectionItems(s) {
+    var out = [];
+    (s.groups || []).forEach(function (g) { (g.items || []).forEach(function (it) { out.push(it); }); });
+    return out;
+  }
 
   /* ---------- مساعدات ---------- */
   function countLabel(n) {
@@ -47,13 +70,20 @@
     if (n >= 3 && n <= 10) return n + ' مرات';
     return n + ' مرة';
   }
-  function cleanText(s) {
-    if (tashkeel) return s;
-    return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/\s{2,}/g, ' ').trim();
+  function stripTashkeel(s) {
+    return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\s{2,}/g, ' ').trim();
   }
-  function preview(text) {
-    var t = cleanText(text).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
-    return t.length <= 62 ? t : t.slice(0, 62).replace(/\s+\S*$/, '') + '…';
+  function displayText(item) {
+    var t = item.text || '';
+    if (!waqf && DATA.waqf) {
+      DATA.waqf.forEach(function (m) { t = t.split(m).join(''); });
+    }
+    if (!tashkeel) t = stripTashkeel(t);
+    return t.replace(/[ \t]{2,}/g, ' ').trim();
+  }
+  function previewOf(item) {
+    var t = displayText(item).replace(/\s+/g, ' ');
+    return t.length <= 70 ? t : t.slice(0, 70).replace(/\s+\S*$/, '') + '…';
   }
   function announce(text) {
     live.textContent = '';
@@ -65,33 +95,17 @@
     h.setAttribute('tabindex', '-1');
     h.focus();
   }
-  function views() {
-    return Array.prototype.slice.call(document.querySelectorAll('main .view'));
-  }
   function show(name) {
-    views().forEach(function (v) { v.hidden = (v.id !== 'view-' + name); });
-  }
-  function sectionById(id) {
-    for (var i = 0; i < DATA.sections.length; i++) if (DATA.sections[i].id === id) return DATA.sections[i];
-    return null;
-  }
-  function findItem(id) {
-    for (var i = 0; i < DATA.sections.length; i++) {
-      var s = DATA.sections[i];
-      for (var j = 0; j < s.items.length; j++) if (s.items[j].id === id) return { item: s.items[j], section: s, index: j };
-    }
-    return null;
+    Array.prototype.forEach.call(document.querySelectorAll('main .view'), function (v) {
+      v.hidden = (v.id !== 'view-' + name);
+    });
   }
   function isFav(id) { return favs.indexOf(id) !== -1; }
   function isDone(item) { return (counts[item.id] || 0) >= item.repeat; }
-  function allItems() {
-    var out = [];
-    DATA.sections.forEach(function (s) { s.items.forEach(function (it) { out.push({ item: it, section: s }); }); });
-    return out;
-  }
 
   /* ---------- كارت ذكر ---------- */
-  function dhikrCard(item, section) {
+  function dhikrCard(entry) {
+    var item = entry.item;
     var li = document.createElement('li');
     li.className = 'dhikr-card';
 
@@ -99,17 +113,22 @@
     a.className = 'dhikr-link';
     a.href = '#/d/' + item.id;
 
+    if (item.title) {
+      var h = document.createElement('span');
+      h.className = 'dhikr-title';
+      h.textContent = item.title;
+      a.appendChild(h);
+    }
     var p = document.createElement('span');
     p.className = 'dhikr-preview';
-    p.textContent = preview(item.text);
+    p.textContent = previewOf(item);
+    a.appendChild(p);
 
     var m = document.createElement('span');
     m.className = 'dhikr-meta';
     var meta = 'الذكر ' + item.n + ' — يُقال ' + countLabel(item.repeat);
     if (isDone(item)) meta += ' — تم';
     m.textContent = meta;
-
-    a.appendChild(p);
     a.appendChild(m);
 
     var actions = document.createElement('div');
@@ -147,9 +166,25 @@
     return li;
   }
 
-  function fillList(listEl, pairs) {
+  function fillList(listEl, entries) {
     listEl.innerHTML = '';
-    pairs.forEach(function (pair) { listEl.appendChild(dhikrCard(pair.item, pair.section)); });
+    entries.forEach(function (e) { listEl.appendChild(dhikrCard(e)); });
+  }
+
+  function renderSectionBody(s, container) {
+    container.innerHTML = '';
+    (s.groups || []).forEach(function (g) {
+      if (g.title) {
+        var h = document.createElement('h3');
+        h.className = 'group-title';
+        h.textContent = g.title + ' (' + g.items.length + ')';
+        container.appendChild(h);
+      }
+      var ul = document.createElement('ul');
+      ul.className = 'cards-list';
+      fillList(ul, g.items.map(function (it) { return { item: it, section: s, group: g }; }));
+      container.appendChild(ul);
+    });
   }
 
   /* ---------- الرئيسية ---------- */
@@ -157,7 +192,8 @@
     var wrap = $('home-sections');
     wrap.innerHTML = '';
     DATA.sections.forEach(function (s) {
-      var done = s.items.filter(isDone).length;
+      var items = sectionItems(s);
+      var done = items.filter(isDone).length;
       var a = document.createElement('a');
       a.className = 'card-link';
       a.href = '#/s/' + s.id;
@@ -166,14 +202,13 @@
       t.textContent = s.title;
       var sub = document.createElement('span');
       sub.className = 'card-sub';
-      sub.textContent = s.items.length + ' ذكرًا — تم ' + done + ' من ' + s.items.length;
+      sub.textContent = items.length + ' ذكرًا — تم ' + done + ' من ' + items.length;
       a.appendChild(t);
       a.appendChild(sub);
       wrap.appendChild(a);
     });
-    var total = allItems().length;
-    var doneAll = allItems().filter(function (p) { return isDone(p.item); }).length;
-    $('home-summary').textContent = 'المحتوى الحالي مبدئي، والنصوص من «حصن المسلم». مكتمل ' + doneAll + ' من ' + total + ' ذكرًا.';
+    var doneAll = FLAT.filter(function (e) { return isDone(e.item); }).length;
+    $('home-summary').textContent = 'المحتوى من «حصن المسلم». مكتمل ' + doneAll + ' من ' + FLAT.length + ' ذكرًا.';
   }
 
   /* ---------- الأذكار ---------- */
@@ -183,16 +218,16 @@
     DATA.sections.forEach(function (s) {
       var h = document.createElement('h2');
       h.textContent = s.title;
-      h.setAttribute('tabindex', '-1');
-      var hint = document.createElement('p');
-      hint.className = 'hint';
-      hint.textContent = s.hint || '';
-      var ul = document.createElement('ul');
-      ul.className = 'cards-list';
-      fillList(ul, s.items.map(function (it) { return { item: it, section: s }; }));
       wrap.appendChild(h);
-      wrap.appendChild(hint);
-      wrap.appendChild(ul);
+      if (s.hint) {
+        var hint = document.createElement('p');
+        hint.className = 'hint';
+        hint.textContent = s.hint;
+        wrap.appendChild(hint);
+      }
+      var box = document.createElement('div');
+      renderSectionBody(s, box);
+      wrap.appendChild(box);
     });
   }
 
@@ -201,14 +236,13 @@
     document.title = s.title + ' — أذكاري';
     $('section-title').textContent = s.title;
     $('section-hint').textContent = s.hint || '';
-    fillList($('section-list'), s.items.map(function (it) { return { item: it, section: s }; }));
+    renderSectionBody(s, $('section-body'));
     $('section-reset').onclick = function () {
       if (!window.confirm('تصفير عدادات قسم «' + s.title + '»؟')) return;
-      s.items.forEach(function (it) { delete counts[it.id]; });
+      sectionItems(s).forEach(function (it) { delete counts[it.id]; });
       save(K.progress, counts);
       renderSection(s);
       announce('تم تصفير عدادات القسم');
-      focusTitle($('view-section'));
     };
     focusTitle($('view-section'));
   }
@@ -217,25 +251,34 @@
   function renderFav() {
     show('fav');
     document.title = 'المفضلة — أذكاري';
-    var pairs = allItems().filter(function (p) { return isFav(p.item.id); });
-    $('fav-empty').hidden = pairs.length > 0;
-    fillList($('fav-list'), pairs);
+    var entries = FLAT.filter(function (e) { return isFav(e.item.id); });
+    $('fav-empty').hidden = entries.length > 0;
+    fillList($('fav-list'), entries);
     focusTitle($('view-fav'));
   }
 
   /* ---------- الذكر ---------- */
-  function renderDhikr(found) {
-    current = found;
-    var item = found.item, section = found.section;
+  function renderDhikr(entry) {
+    current = entry;
+    var item = entry.item, s = entry.section;
     show('dhikr');
-    document.title = 'الذكر ' + item.n + ' — أذكاري';
-    $('dhikr-title').textContent = 'الذكر ' + item.n;
-    $('dhikr-meta').textContent = section.title + ' — يُقال ' + countLabel(item.repeat);
-    $('dhikr-text').textContent = cleanText(item.text);
+    document.title = (item.title || ('الذكر ' + item.n)) + ' — أذكاري';
+    $('dhikr-title').textContent = item.title || ('الذكر ' + item.n);
+
+    var meta = s.title + (entry.group && entry.group.title ? ' — ' + entry.group.title : '') + ' — يُقال ' + countLabel(item.repeat);
+    if (item.repeatNote) meta += ' (' + item.repeatNote + ')';
+    $('dhikr-meta').textContent = meta;
+
+    var instr = $('dhikr-instruction');
+    if (item.instruction) { instr.textContent = item.instruction; instr.hidden = false; }
+    else { instr.textContent = ''; instr.hidden = true; }
+
+    $('dhikr-text').textContent = displayText(item);
+    $('dhikr-ref').textContent = item.ref || '';
 
     var back = $('dhikr-back');
-    back.href = '#/s/' + section.id;
-    back.textContent = 'رجوع إلى ' + section.title;
+    back.href = '#/s/' + s.id;
+    back.textContent = 'رجوع إلى ' + s.title;
 
     var fav = $('dhikr-fav');
     fav.dataset.id = item.id;
@@ -243,10 +286,15 @@
     fav.setAttribute('aria-pressed', on ? 'true' : 'false');
     fav.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة');
 
+    var idx = FLAT.indexOf(entry);
     var next = $('dhikr-next');
-    var nx = section.items[found.index + 1];
-    if (nx) { next.href = '#/d/' + nx.id; next.textContent = 'الذكر التالي'; }
-    else { next.href = '#/s/' + section.id; next.textContent = 'آخر ذكر في القسم — رجوع'; }
+    if (idx > -1 && FLAT[idx + 1]) {
+      next.href = '#/d/' + FLAT[idx + 1].item.id;
+      next.textContent = 'الذكر التالي';
+    } else {
+      next.href = '#/adhkar';
+      next.textContent = 'آخر ذكر — رجوع للأذكار';
+    }
 
     drawDhikrCounter();
     focusTitle($('view-dhikr'));
@@ -296,9 +344,8 @@
     var body = $('stats-body');
     body.innerHTML = '';
 
-    var pairs = allItems();
-    var doneAll = pairs.filter(function (p) { return isDone(p.item); }).length;
-    var taps = pairs.reduce(function (sum, p) { return sum + (counts[p.item.id] || 0); }, 0);
+    var doneAll = FLAT.filter(function (e) { return isDone(e.item); }).length;
+    var taps = FLAT.reduce(function (sum, e) { return sum + (counts[e.item.id] || 0); }, 0);
 
     var grid = document.createElement('div');
     grid.className = 'stat-grid';
@@ -306,7 +353,7 @@
       ['تسبيحات النهاردة', stats.today],
       ['إجمالي التسبيحات', stats.total],
       ['ضغطات عدادات الأذكار', taps],
-      ['أذكار مكتملة', doneAll + ' من ' + pairs.length]
+      ['أذكار مكتملة', doneAll + ' من ' + FLAT.length]
     ].forEach(function (row) {
       var d = document.createElement('div');
       d.className = 'stat';
@@ -322,20 +369,21 @@
     body.appendChild(grid);
 
     DATA.sections.forEach(function (s) {
-      var done = s.items.filter(isDone).length;
+      var items = sectionItems(s);
+      var done = items.filter(isDone).length;
       var row = document.createElement('div');
       row.className = 'stat-row';
       var name = document.createElement('span');
       name.textContent = s.title;
       var val = document.createElement('span');
-      val.textContent = 'تم ' + done + ' من ' + s.items.length;
+      val.textContent = 'تم ' + done + ' من ' + items.length;
       row.appendChild(name); row.appendChild(val);
       body.appendChild(row);
     });
 
     var hint = document.createElement('p');
     hint.className = 'hint';
-    hint.textContent = 'العدّاد اليومي بيرجع صفر مع أول فتح كل يوم، والإجمالي بيفضل.';
+    hint.textContent = 'عدّاد النهاردة بيرجع صفر مع أول فتح كل يوم، والإجمالي بيفضل.';
     body.appendChild(hint);
 
     focusTitle($('view-stats'));
@@ -357,38 +405,28 @@
     save(K.theme, v);
   }
   function syncSettings() {
-    ['theme', 'startTab'].forEach(function (name) {
-      var val = name === 'theme' ? theme : startTab;
-      var el = document.querySelector('input[name="' + name + '"][value="' + val + '"]');
+    [['theme', theme], ['startTab', startTab]].forEach(function (pair) {
+      var el = document.querySelector('input[name="' + pair[0] + '"][value="' + pair[1] + '"]');
       if (el) el.checked = true;
     });
     $('tashkeel').checked = tashkeel;
+    $('waqf').checked = waqf;
     $('font-value').textContent = Math.round(scale * 100) + '%';
-    $('about-version').textContent = 'الإصدار ' + BUILD + ' — نسخة تجريبية';
+    $('about-version').textContent = 'الإصدار ' + BUILD + ' — المحتوى ' + (DATA.version || '');
   }
   function renderSettings() {
     show('settings');
     document.title = 'الإعدادات — أذكاري';
     syncSettings();
-    $('settings-back').href = location.hash && location.hash.indexOf('#/settings') === 0 ? '#/' : '#/';
     focusTitle($('view-settings'));
   }
 
   document.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.name === 'theme') {
-      theme = el.value;
-      applyTheme(theme);
-      announce('الوضع: ' + el.parentNode.textContent.trim());
-    } else if (el.name === 'startTab') {
-      startTab = el.value;
-      save(K.start, startTab);
-      announce('تاب البداية: ' + el.parentNode.textContent.trim());
-    } else if (el.id === 'tashkeel') {
-      tashkeel = el.checked;
-      save(K.tashkeel, tashkeel);
-      announce(tashkeel ? 'التشكيل ظاهر' : 'النص من غير تشكيل');
-    }
+    if (el.name === 'theme') { theme = el.value; applyTheme(theme); announce('الوضع: ' + el.parentNode.textContent.trim()); }
+    else if (el.name === 'startTab') { startTab = el.value; save(K.start, startTab); announce('تاب البداية: ' + el.parentNode.textContent.trim()); }
+    else if (el.id === 'tashkeel') { tashkeel = el.checked; save(K.tashkeel, tashkeel); announce(tashkeel ? 'التشكيل ظاهر' : 'النص من غير تشكيل'); }
+    else if (el.id === 'waqf') { waqf = el.checked; save(K.waqf, waqf); announce(waqf ? 'علامات الوقف ظاهرة' : 'علامات الوقف مخفية'); }
   });
 
   /* ---------- أحداث ---------- */
@@ -397,7 +435,7 @@
     if (fav) {
       var id = fav.dataset.id;
       var i = favs.indexOf(id);
-      if (i === -1) { favs.push(id); } else { favs.splice(i, 1); }
+      if (i === -1) favs.push(id); else favs.splice(i, 1);
       save(K.favs, favs);
       var on = i === -1;
       fav.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -406,7 +444,6 @@
       if (!$('view-fav').hidden) renderFav();
       return;
     }
-
     var chip = e.target.closest ? e.target.closest('.chips .chip') : null;
     if (chip) {
       tasbih.target = Number(chip.dataset.target);
@@ -503,15 +540,10 @@
     if (hash === '#/adhkar') { setTab('adhkar'); show('adhkar'); document.title = 'الأذكار — أذكاري'; renderAdhkar(); focusTitle($('view-adhkar')); return; }
 
     m = hash.match(/^#\/s\/([A-Za-z0-9_-]+)$/);
-    if (m) {
-      var s = sectionById(m[1]);
-      if (s) { setTab('adhkar'); renderSection(s); return; }
-    }
+    if (m) { var s = sectionById(m[1]); if (s) { setTab('adhkar'); renderSection(s); return; } }
+
     m = hash.match(/^#\/d\/([A-Za-z0-9_-]+)$/);
-    if (m) {
-      var found = findItem(m[1]);
-      if (found) { setTab('adhkar'); renderDhikr(found); return; }
-    }
+    if (m) { var entry = byId(m[1]); if (entry) { setTab('adhkar'); renderDhikr(entry); return; } }
 
     setTab('home');
     show('home');

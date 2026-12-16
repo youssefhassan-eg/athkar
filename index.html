@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أذكاري">
-<link rel="stylesheet" href="./styles.css?v=1.1">
+<link rel="stylesheet" href="./styles.css?v=1.3">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -47,7 +47,7 @@
     <p class="crumbs"><a href="#/adhkar" id="section-back">كل الأذكار</a></p>
     <div class="title-box"><h1 id="section-title"></h1></div>
     <p class="hint" id="section-hint"></p>
-    <ul class="cards-list" id="section-list"></ul>
+    <div id="section-body"></div>
     <p class="actions"><button type="button" class="btn btn-quiet" id="section-reset">تصفير عدادات هذا القسم</button></p>
   </section>
 
@@ -84,6 +84,7 @@
     <div class="title-box"><h1 id="dhikr-title"></h1></div>
     <p class="meta" id="dhikr-meta"></p>
     <div class="dhikr-body">
+      <p class="hint" id="dhikr-instruction" hidden></p>
       <p class="dhikr-text" id="dhikr-text"></p>
       <div class="card-actions">
         <button type="button" class="icon-btn" disabled aria-label="تشغيل الصوت، غير متاح حاليًا">
@@ -95,6 +96,7 @@
         </button>
       </div>
     </div>
+    <p class="hint" id="dhikr-ref"></p>
     <p class="status" id="dhikr-status"></p>
     <progress id="dhikr-progress" max="1" value="0" aria-hidden="true"></progress>
     <button type="button" class="count-btn" id="dhikr-count" aria-label="أضف ذكرًا">
@@ -131,6 +133,8 @@
       <div class="group">
         <label class="choice"><input type="checkbox" id="tashkeel"> إظهار التشكيل في نص الذكر</label>
         <p class="hint">لو قارئ الشاشة بيقرا الكلام غلط، اقفل التشكيل واقرا النص من غير حركات. النص الأصلي محفوظ زي ما هو في كل الحالات.</p>
+        <label class="choice"><input type="checkbox" id="waqf"> إظهار علامات الوقف في النص القرآني</label>
+        <p class="hint">علامات الوقف (ۖ ۗ ۚ) مخفية افتراضيًا عشان قارئ الشاشة، والنص الأصلي زي ما هو في الملف.</p>
       </div>
     </section>
 
@@ -187,7 +191,7 @@
 
 <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script src="./data.js?v=1.1"></script>
-<script src="./app.js?v=1.1"></script>
+<script src="./data.js?v=1.3"></script>
+<script src="./app.js?v=1.3"></script>
 </body>
 </html>

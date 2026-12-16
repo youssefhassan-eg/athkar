@@ -145,7 +145,9 @@ a.card-link:hover{border-color:var(--gold)}
 }
 .dhikr-card:hover{border-color:rgba(232,195,122,.55)}
 .dhikr-link{display:block;text-decoration:none;color:var(--card-text)}
-.dhikr-preview{display:block;font-size:1.02em;line-height:1.9}
+.dhikr-title{display:block;font-weight:700;font-size:1.02em;margin-bottom:.15em}
+.dhikr-preview{display:block;font-size:.98em;line-height:1.85;color:var(--card-muted)}
+.group-title{font-size:1em;color:var(--accent);margin:1.3em 0 .6em;font-weight:700}
 .dhikr-meta{display:block;color:var(--card-muted);font-size:.86em;margin-top:.3em}
 .dhikr-meta .done{color:var(--gold);font-weight:700}
 

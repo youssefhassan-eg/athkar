@@ -1,106 +1,157 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="auto">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أذكاري</title>
-<meta name="description" content="تطبيق أذكار بسيط: أذكار الصباح والمساء وأذكار النوم، بعداد يحفظ تقدمك، ويعمل بدون إنترنت.">
-<meta name="theme-color" content="#0f5132">
+<meta name="description" content="تطبيق أذكار: أذكار الصباح والمساء وأذكار النوم، مسبحة، مفضلة، وعدادات محفوظة، ويعمل بدون إنترنت.">
+<meta name="theme-color" content="#0b3b26">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أذكاري">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
-<header class="bar">
-  <a class="brand" href="#/" aria-label="أذكاري، الصفحة الرئيسية">
-    <img src="./icons/icon-192.png" alt="" width="28" height="28" aria-hidden="true">
-    <span>أذكاري</span>
+<header class="topbar">
+  <span class="brand">أذكاري</span>
+  <a class="gear" href="#/settings" id="gear-link" aria-label="الإعدادات">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <line x1="4" y1="7" x2="20" y2="7"></line>
+      <circle cx="9" cy="7" r="2.2"></circle>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <circle cx="15" cy="12" r="2.2"></circle>
+      <line x1="4" y1="17" x2="20" y2="17"></line>
+      <circle cx="11" cy="17" r="2.2"></circle>
+    </svg>
   </a>
-  <nav class="bar-nav" aria-label="تنقل رئيسي">
-    <a class="bar-link" href="#/settings">الإعدادات</a>
-  </nav>
 </header>
 
 <main id="main" tabindex="-1">
 
   <section id="view-home" class="view">
-    <h1 id="home-title">أذكاري</h1>
-    <p class="lead">أذكار الصباح والمساء وأذكار النوم، بعداد يحفظ تقدمك على جهازك، ويعمل بدون إنترنت.</p>
+    <div class="title-box"><h1>أذكاري</h1></div>
+    <p class="lead">أذكار الصباح والمساء وأذكار النوم، بعدادات بتحفظ تقدمك، وبتشتغل بدون إنترنت.</p>
     <div id="home-sections" class="cards"></div>
-    <p class="note" id="home-note"></p>
+    <p class="note" id="home-summary"></p>
+  </section>
+
+  <section id="view-adhkar" class="view" hidden>
+    <div class="title-box"><h1>الأذكار</h1></div>
+    <div id="adhkar-sections"></div>
   </section>
 
   <section id="view-section" class="view" hidden>
-    <p class="crumbs"><a href="#/" id="section-back">كل الأقسام</a></p>
-    <h1 id="section-title"></h1>
+    <p class="crumbs"><a href="#/adhkar" id="section-back">كل الأذكار</a></p>
+    <div class="title-box"><h1 id="section-title"></h1></div>
     <p class="hint" id="section-hint"></p>
-    <ul class="list" id="section-list"></ul>
+    <ul class="cards-list" id="section-list"></ul>
     <p class="actions"><button type="button" class="btn btn-quiet" id="section-reset">تصفير عدادات هذا القسم</button></p>
   </section>
 
+  <section id="view-fav" class="view" hidden>
+    <div class="title-box"><h1>المفضلة</h1></div>
+    <p class="hint" id="fav-empty" hidden>لسه مفيش أذكار في المفضلة. اضغط القلب اللي جنب أي ذكر وهو هيظهر هنا.</p>
+    <ul class="cards-list" id="fav-list"></ul>
+  </section>
+
+  <section id="view-tasbih" class="view" hidden>
+    <div class="title-box"><h1>المسبحة</h1></div>
+    <p class="status" id="tasbih-status">0 من 33</p>
+    <progress id="tasbih-progress" max="33" value="0" aria-hidden="true"></progress>
+    <button type="button" class="count-btn" id="tasbih-btn" aria-label="أضف تسبيحة">
+      <span id="tasbih-num" aria-hidden="true">0</span>
+    </button>
+    <div class="chips" role="group" aria-labelledby="tasbih-target-label">
+      <span class="chips-label" id="tasbih-target-label">الهدف</span>
+      <button type="button" class="chip" data-target="33" aria-pressed="true">33</button>
+      <button type="button" class="chip" data-target="100" aria-pressed="false">100</button>
+      <button type="button" class="chip" data-target="0" aria-pressed="false">بلا هدف</button>
+    </div>
+    <p class="actions"><button type="button" class="btn btn-quiet" id="tasbih-reset">تصفير المسبحة</button></p>
+  </section>
+
+  <section id="view-stats" class="view" hidden>
+    <div class="title-box"><h1>الإحصائيات</h1></div>
+    <div id="stats-body"></div>
+    <p class="actions"><button type="button" class="btn btn-quiet" id="stats-reset">تصفير كل العدادات والإحصائيات</button></p>
+  </section>
+
   <section id="view-dhikr" class="view" hidden>
-    <p class="crumbs"><a href="#/" id="dhikr-back">رجوع</a></p>
-    <h1 id="dhikr-title"></h1>
+    <p class="crumbs"><a href="#/adhkar" id="dhikr-back">رجوع</a></p>
+    <div class="title-box"><h1 id="dhikr-title"></h1></div>
     <p class="meta" id="dhikr-meta"></p>
-    <p class="dhikr-text" id="dhikr-text"></p>
-    <div class="counter">
-      <p class="status" id="dhikr-status"></p>
-      <progress id="dhikr-progress" max="1" value="0" aria-hidden="true"></progress>
-      <button type="button" class="count-btn" id="dhikr-count" aria-label="أضف ذكرًا">
-        <span id="dhikr-number" aria-hidden="true">0</span>
-      </button>
-      <p class="counter-hint" id="dhikr-counter-hint">اضغط الزر بعد كل ذكر، والعدد بيتحفظ تلقائيًا.</p>
-      <div class="row">
-        <button type="button" class="btn btn-quiet" id="dhikr-reset">تصفير العداد</button>
-        <a class="btn" id="dhikr-next" href="#/">الذكر التالي</a>
+    <div class="dhikr-body">
+      <p class="dhikr-text" id="dhikr-text"></p>
+      <div class="card-actions">
+        <button type="button" class="icon-btn" disabled aria-label="تشغيل الصوت، غير متاح حاليًا">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"></path></svg>
+        </button>
+        <button type="button" class="chip chip-static" disabled aria-label="سرعة التشغيل ١×، غير متاح حاليًا">1×</button>
+        <button type="button" class="icon-btn fav-btn" id="dhikr-fav" aria-pressed="false" aria-label="إضافة للمفضلة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"></path></svg>
+        </button>
       </div>
+    </div>
+    <p class="status" id="dhikr-status"></p>
+    <progress id="dhikr-progress" max="1" value="0" aria-hidden="true"></progress>
+    <button type="button" class="count-btn" id="dhikr-count" aria-label="أضف ذكرًا">
+      <span id="dhikr-number" aria-hidden="true">0</span>
+    </button>
+    <p class="counter-hint">اضغط الزر بعد كل ذكر، والعدد بيتحفظ تلقائيًا.</p>
+    <div class="row">
+      <button type="button" class="btn btn-quiet" id="dhikr-reset">تصفير العداد</button>
+      <a class="btn" id="dhikr-next" href="#/adhkar">الذكر التالي</a>
     </div>
   </section>
 
   <section id="view-settings" class="view" hidden>
-    <p class="crumbs"><a href="#/">رجوع إلى الأقسام</a></p>
-    <h1>الإعدادات</h1>
+    <p class="crumbs"><a href="#/" id="settings-back">رجوع</a></p>
+    <div class="title-box"><h1>الإعدادات</h1></div>
 
     <section class="card" aria-labelledby="set-display">
       <h2 id="set-display">العرض</h2>
       <fieldset class="group">
         <legend>الوضع الليلي</legend>
+        <label class="choice"><input type="radio" name="theme" value="dark"> غامق (الأخضر)</label>
+        <label class="choice"><input type="radio" name="theme" value="light"> فاتح</label>
         <label class="choice"><input type="radio" name="theme" value="auto"> حسب إعداد الجهاز</label>
-        <label class="choice"><input type="radio" name="theme" value="light"> فاتح دائمًا</label>
-        <label class="choice"><input type="radio" name="theme" value="dark"> غامق دائمًا</label>
       </fieldset>
       <div class="group">
         <p class="group-label" id="font-label">حجم الخط</p>
         <p class="font-row" role="group" aria-labelledby="font-label">
           <button type="button" class="btn btn-quiet" id="font-dec" aria-label="تصغير حجم الخط">أ−</button>
-          <span class="font-value" id="font-value" aria-live="off">100%</span>
+          <span class="font-value" id="font-value">100%</span>
           <button type="button" class="btn btn-quiet" id="font-inc" aria-label="تكبير حجم الخط">أ+</button>
         </p>
         <p><button type="button" class="btn btn-quiet" id="font-reset">إرجاع الخط للحجم الافتراضي</button></p>
+      </div>
+      <div class="group">
+        <label class="choice"><input type="checkbox" id="tashkeel"> إظهار التشكيل في نص الذكر</label>
+        <p class="hint">لو قارئ الشاشة بيقرا الكلام غلط، اقفل التشكيل واقرا النص من غير حركات. النص الأصلي محفوظ زي ما هو في كل الحالات.</p>
       </div>
     </section>
 
     <section class="card" aria-labelledby="set-open">
       <h2 id="set-open">الفتح والتشغيل</h2>
       <fieldset class="group">
-        <legend>القسم اللي يفتح مع التشغيل</legend>
-        <label class="choice"><input type="radio" name="startSection" value="ask"> شاشة الأقسام</label>
-        <label class="choice"><input type="radio" name="startSection" value="me"> أذكار الصباح والمساء</label>
-        <label class="choice"><input type="radio" name="startSection" value="sl"> أذكار النوم</label>
+        <legend>التاب اللي يفتح مع التشغيل</legend>
+        <label class="choice"><input type="radio" name="startTab" value="home"> الرئيسية</label>
+        <label class="choice"><input type="radio" name="startTab" value="adhkar"> الأذكار</label>
+        <label class="choice"><input type="radio" name="startTab" value="tasbih"> المسبحة</label>
+        <label class="choice"><input type="radio" name="startTab" value="stats"> الإحصائيات</label>
       </fieldset>
     </section>
 
     <section class="card" aria-labelledby="set-counters">
       <h2 id="set-counters">العدادات</h2>
-      <p class="hint">العدادات محفوظة على جهازك ده بس. التصفير بيرجّع كل الأرقام من الأول.</p>
+      <p class="hint">كل حاجة محفوظة على جهازك ده بس. التصفير بيرجّع الأرقام من الأول.</p>
       <p><button type="button" class="btn btn-warn" id="reset-all">إعادة ضبط كل العدادات</button></p>
     </section>
 
@@ -108,12 +159,35 @@
       <h2 id="set-about">عن التطبيق</h2>
       <p>نسخة تجريبية. المحتوى الحالي مبدئي لحد ما توصل قائمة الأذكار النهائية.</p>
       <p class="hint">النصوص من «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني.</p>
-      <p class="hint">بيانات محفوظة على جهازك فقط، ومفيش أي إرسال لأي مكان.</p>
+      <p class="hint">مفيش أي إرسال لأي مكان، وكل حاجة على جهازك.</p>
       <p class="hint" id="about-version"></p>
     </section>
   </section>
 
 </main>
+
+<nav class="tabbar" aria-label="التنقل الرئيسي">
+  <a class="tab" href="#/" data-tab="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"></path></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a class="tab" href="#/tasbih" data-tab="tasbih">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.4"></circle></svg>
+    <span>المسبحة</span>
+  </a>
+  <a class="tab" href="#/adhkar" data-tab="adhkar">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h6v14H5zM13 5h6v14h-6z"></path></svg>
+    <span>الأذكار</span>
+  </a>
+  <a class="tab" href="#/fav" data-tab="fav">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"></path></svg>
+    <span>المفضلة</span>
+  </a>
+  <a class="tab" href="#/stats" data-tab="stats">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-7h3v7zM10.5 20V6h3v14zM16 20v-10h3v10z"></path></svg>
+    <span>الإحصائيات</span>
+  </a>
+</nav>
 
 <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
 

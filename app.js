@@ -15,7 +15,7 @@
     speed: 'athkar.speed.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.7';
+  var BUILD = '1.8';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -242,6 +242,13 @@
     });
   }
 
+  function prefetch(list) {
+    if (!('fetch' in window)) return;
+    list.forEach(function (u) {
+      try { fetch(u, { mode: 'cors', cache: 'default' }).catch(function () {}); } catch (e) {}
+    });
+  }
+
   function stopAudio(silent) {
     if (!audioEl) return;
     audioEl.pause();
@@ -263,6 +270,7 @@
       return;
     }
     playState = { id: id, idx: 0, list: entry.item.audio.srcs.slice() };
+    prefetch(playState.list);
     audioEl.src = playState.list[0];
     audioEl.playbackRate = SPEEDS[speedIdx];
     var p = audioEl.play();
@@ -275,6 +283,7 @@
     audioEl.addEventListener('ended', function () {
       if (playState.id && playState.idx + 1 < playState.list.length) {
         playState.idx += 1;
+        prefetch(playState.list.slice(playState.idx));
         audioEl.src = playState.list[playState.idx];
         audioEl.playbackRate = SPEEDS[speedIdx];
         var p = audioEl.play();

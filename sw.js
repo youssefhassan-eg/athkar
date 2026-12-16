@@ -1,11 +1,13 @@
 /* أذكاري — خدمة العمل بدون إنترنت */
-var CACHE = 'athkar-v12';
+var CACHE = 'athkar-v13';
+var AUDIO = 'athkar-audio-v1';
+var AUDIO_HOSTS = ['everyayah.com', 'www.hisnmuslim.com'];
 var ASSETS = [
   './',
   './index.html',
   './styles.css?v=1.8',
-  './app.js?v=1.7',
-  './data.js?v=1.3',
+  './app.js?v=1.8',
+  './data.js?v=1.9',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -31,6 +33,23 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
+
+  var host = '';
+  try { host = new URL(req.url).host; } catch (e) {}
+  if (AUDIO_HOSTS.indexOf(host) !== -1) {
+    event.respondWith(
+      caches.open(AUDIO).then(function (cache) {
+        return cache.match(req).then(function (hit) {
+          if (hit) return hit;
+          return fetch(req).then(function (res) {
+            if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+            return res;
+          });
+        });
+      })
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(

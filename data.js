@@ -28,7 +28,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 1"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 1",
+       "audio": {
+        "kind": "quran",
+        "reciter": "مشاري العفاسي",
+        "srcs": [
+         "https://everyayah.com/data/Alafasy_128kbps/002255.mp3"
+        ]
+       }
       },
       {
        "id": "me-02",
@@ -38,7 +45,28 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 2"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 2",
+       "audio": {
+        "kind": "quran",
+        "reciter": "مشاري العفاسي",
+        "srcs": [
+         "https://everyayah.com/data/Alafasy_128kbps/112001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113005.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114005.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114006.mp3"
+        ]
+       }
       },
       {
        "id": "me-03",
@@ -48,7 +76,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 3"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 3",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/77.mp3"
+        ]
+       }
       },
       {
        "id": "me-04",
@@ -58,7 +93,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 4"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 4",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/78.mp3"
+        ]
+       }
       },
       {
        "id": "me-05",
@@ -68,7 +110,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 5"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 5",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/79.mp3"
+        ]
+       }
       },
       {
        "id": "me-06",
@@ -78,7 +127,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 4,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 6"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 6",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/80.mp3"
+        ]
+       }
       },
       {
        "id": "me-07",
@@ -88,7 +144,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 7"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 7",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/81.mp3"
+        ]
+       }
       },
       {
        "id": "me-08",
@@ -98,7 +161,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 8"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 8",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/82.mp3"
+        ]
+       }
       },
       {
        "id": "me-09",
@@ -108,7 +178,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 7,
        "repeatNote": "ورد في المصدر: سبع مرات",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 9"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 9",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/83.mp3"
+        ]
+       }
       },
       {
        "id": "me-10",
@@ -118,7 +195,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 10"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 10",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/84.mp3"
+        ]
+       }
       },
       {
        "id": "me-11",
@@ -128,7 +212,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 11"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 11",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/85.mp3"
+        ]
+       }
       },
       {
        "id": "me-12",
@@ -138,7 +229,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 12"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 12",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/86.mp3"
+        ]
+       }
       },
       {
        "id": "me-13",
@@ -148,7 +246,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 13"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 13",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/87.mp3"
+        ]
+       }
       },
       {
        "id": "me-14",
@@ -158,7 +263,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 14"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 14",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/88.mp3"
+        ]
+       }
       },
       {
        "id": "me-15",
@@ -168,7 +280,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 15"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 15",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/89.mp3"
+        ]
+       }
       },
       {
        "id": "me-16",
@@ -178,7 +297,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 16"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 16",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/90.mp3"
+        ]
+       }
       },
       {
        "id": "me-17",
@@ -188,7 +314,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 100,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 17"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 17",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/91.mp3"
+        ]
+       }
       },
       {
        "id": "me-18",
@@ -198,7 +331,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 10,
        "repeatNote": "عشر مرات، أو مرة واحدة عند الكسل",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 18"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 18",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/92.mp3"
+        ]
+       }
       },
       {
        "id": "me-19",
@@ -208,7 +348,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 100,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 19"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 19",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/93.mp3"
+        ]
+       }
       },
       {
        "id": "me-20",
@@ -218,7 +365,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 20"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 20",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/94.mp3"
+        ]
+       }
       },
       {
        "id": "me-21",
@@ -228,7 +382,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 21"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 21",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/95.mp3"
+        ]
+       }
       },
       {
        "id": "me-22",
@@ -238,7 +399,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 100,
        "repeatNote": "مائة مرة في اليوم",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 22"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 22",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/96.mp3"
+        ]
+       }
       },
       {
        "id": "me-24",
@@ -248,7 +416,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 10,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 24"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 24",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/98.mp3"
+        ]
+       }
       }
      ]
     },
@@ -264,7 +439,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 1"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 1",
+       "audio": {
+        "kind": "quran",
+        "reciter": "مشاري العفاسي",
+        "srcs": [
+         "https://everyayah.com/data/Alafasy_128kbps/002255.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-02",
@@ -274,7 +456,28 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 2"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 2",
+       "audio": {
+        "kind": "quran",
+        "reciter": "مشاري العفاسي",
+        "srcs": [
+         "https://everyayah.com/data/Alafasy_128kbps/112001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113005.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114005.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114006.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-03",
@@ -284,7 +487,8 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 3"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 3",
+       "audio": null
       },
       {
        "id": "e-me-04",
@@ -294,7 +498,8 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 4"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 4",
+       "audio": null
       },
       {
        "id": "e-me-05",
@@ -304,7 +509,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 5"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 5",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/79.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-06",
@@ -314,7 +526,8 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 4,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 6"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 6",
+       "audio": null
       },
       {
        "id": "e-me-07",
@@ -324,7 +537,8 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 7"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 7",
+       "audio": null
       },
       {
        "id": "e-me-08",
@@ -334,7 +548,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 8"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 8",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/82.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-09",
@@ -344,7 +565,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 7,
        "repeatNote": "ورد في المصدر: سبع مرات",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 9"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 9",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/83.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-10",
@@ -354,7 +582,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 10"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 10",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/84.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-11",
@@ -364,7 +599,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 11"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 11",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/85.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-12",
@@ -374,7 +616,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 12"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 12",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/86.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-13",
@@ -384,7 +633,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 13"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 13",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/87.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-14",
@@ -394,7 +650,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 14"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 14",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/88.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-15",
@@ -404,7 +667,8 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 15"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 15",
+       "audio": null
       },
       {
        "id": "e-me-16",
@@ -414,7 +678,8 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 16"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 16",
+       "audio": null
       },
       {
        "id": "e-me-17",
@@ -424,7 +689,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 100,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 17"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 17",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/91.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-18",
@@ -434,7 +706,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 10,
        "repeatNote": "عشر مرات، أو مرة واحدة عند الكسل",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 18"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 18",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/92.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-22",
@@ -444,7 +723,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 100,
        "repeatNote": "مائة مرة في اليوم",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 22"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 22",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/96.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-23",
@@ -454,7 +740,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 3,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 23"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 23",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/97.mp3"
+        ]
+       }
       },
       {
        "id": "e-me-24",
@@ -464,7 +757,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 10,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 24"
+       "ref": "حصن المسلم — أذكار الصباح والمساء، الذكر 24",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/98.mp3"
+        ]
+       }
       }
      ]
     }
@@ -487,7 +787,28 @@ window.ADHKAR = {
        "instruction": "يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا، ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جِسْمِهِ، يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقْبَلَ مِنْ جِسْمِهِ",
        "repeat": 3,
        "repeatNote": "يفعل ذلك ثلاث مرات",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 1"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 1",
+       "audio": {
+        "kind": "quran",
+        "reciter": "مشاري العفاسي",
+        "srcs": [
+         "https://everyayah.com/data/Alafasy_128kbps/112001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/112004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/113005.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114001.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114002.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114003.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114004.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114005.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/114006.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-02",
@@ -497,7 +818,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 2"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 2",
+       "audio": {
+        "kind": "quran",
+        "reciter": "مشاري العفاسي",
+        "srcs": [
+         "https://everyayah.com/data/Alafasy_128kbps/002255.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-03",
@@ -507,7 +835,15 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 3"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 3",
+       "audio": {
+        "kind": "quran",
+        "reciter": "مشاري العفاسي",
+        "srcs": [
+         "https://everyayah.com/data/Alafasy_128kbps/002285.mp3",
+         "https://everyayah.com/data/Alafasy_128kbps/002286.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-04",
@@ -517,7 +853,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 4"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 4",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/102.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-05",
@@ -527,7 +870,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 5"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 5",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/103.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-06",
@@ -537,7 +887,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 6"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 6",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/104.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-07",
@@ -547,7 +904,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 7"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 7",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/105.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-08",
@@ -557,7 +921,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "سبحان الله ثلاثا وثلاثين، والحمد لله ثلاثا وثلاثين، والله أكبر أربعا وثلاثين",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 8"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 8",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/106.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-09",
@@ -567,7 +938,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 9"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 9",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/107.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-10",
@@ -577,7 +955,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 10"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 10",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/108.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-11",
@@ -587,7 +972,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 11"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 11",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/109.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-12",
@@ -597,7 +989,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 12"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 12",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/110.mp3"
+        ]
+       }
       },
       {
        "id": "sleep-13",
@@ -607,7 +1006,14 @@ window.ADHKAR = {
        "instruction": "",
        "repeat": 1,
        "repeatNote": "",
-       "ref": "حصن المسلم — أذكار النوم، الذكر 13"
+       "ref": "حصن المسلم — أذكار النوم، الذكر 13",
+       "audio": {
+        "kind": "dua",
+        "reciter": "تسجيل حصن المسلم",
+        "srcs": [
+         "https://www.hisnmuslim.com/audio/ar/111.mp3"
+        ]
+       }
       }
      ]
     }

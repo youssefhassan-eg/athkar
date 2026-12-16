@@ -12,9 +12,10 @@
     tashkeel: 'athkar.tashkeel.v1',
     waqf: 'athkar.waqf.v1',
     tasbih: 'athkar.tasbih.v1',
+    speed: 'athkar.speed.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.6';
+  var BUILD = '1.7';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -145,17 +146,22 @@
 
     var play = document.createElement('button');
     play.type = 'button';
-    play.className = 'icon-btn';
-    play.disabled = true;
-    play.setAttribute('aria-label', 'تشغيل الصوت، غير متاح حاليًا');
-    play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"></path></svg>';
+    play.className = 'icon-btn play-btn';
+    play.dataset.id = item.id;
+    if (hasAudio(item)) {
+      play.setAttribute('aria-pressed', 'false');
+      play.setAttribute('aria-label', 'تشغيل الصوت');
+    } else {
+      play.disabled = true;
+      play.setAttribute('aria-label', 'الصوت مش متاح للنسخة دي');
+    }
+    play.innerHTML = ICON_PLAY;
 
     var speed = document.createElement('button');
     speed.type = 'button';
-    speed.className = 'chip chip-static';
-    speed.disabled = true;
-    speed.setAttribute('aria-label', 'سرعة التشغيل ١×، غير متاح حاليًا');
-    speed.textContent = '1×';
+    speed.className = 'chip speed-btn';
+    speed.textContent = speedLabel();
+    speed.setAttribute('aria-label', 'سرعة التشغيل ' + speedAria());
 
     var fav = document.createElement('button');
     fav.type = 'button';
@@ -206,6 +212,85 @@
   function renderGreeting() {
     var el = $('greeting');
     if (el) el.textContent = greetingText(new Date().getHours());
+  }
+
+
+  /* ---------- الصوت ---------- */
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"></path></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"></path></svg>';
+  var SPEEDS = [1, 1.25, 1.5, 2];
+  var speedIdx = read(K.speed, 0) || 0;
+  if (speedIdx < 0 || speedIdx >= SPEEDS.length) speedIdx = 0;
+
+  var audioEl = $('player');
+  var playState = { id: null, idx: 0, list: [] };
+
+  function hasAudio(item) { return !!(item && item.audio && item.audio.srcs && item.audio.srcs.length); }
+  function speedLabel() { return SPEEDS[speedIdx] + '×'; }
+  function speedAria() { return String(SPEEDS[speedIdx]).replace('.', ' فاصلة '); }
+
+  function syncPlayButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll('.play-btn'), function (b) {
+      var on = playState.id && b.dataset.id === playState.id && audioEl && !audioEl.paused;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? 'إيقاف الصوت' : 'تشغيل الصوت');
+      b.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.speed-btn'), function (b) {
+      b.textContent = speedLabel();
+      b.setAttribute('aria-label', 'سرعة التشغيل ' + speedAria());
+    });
+  }
+
+  function stopAudio(silent) {
+    if (!audioEl) return;
+    audioEl.pause();
+    audioEl.removeAttribute('src');
+    audioEl.load();
+    playState = { id: null, idx: 0, list: [] };
+    syncPlayButtons();
+    if (!silent) announce('اتوقف الصوت');
+  }
+
+  function playItem(id) {
+    var entry = byId(id);
+    if (!entry || !hasAudio(entry.item)) { announce('الصوت مش متاح للنسخة دي'); return; }
+    if (!audioEl) return;
+
+    if (playState.id === id && audioEl.src) {
+      if (audioEl.paused) { audioEl.play(); }
+      else { audioEl.pause(); }
+      return;
+    }
+    playState = { id: id, idx: 0, list: entry.item.audio.srcs.slice() };
+    audioEl.src = playState.list[0];
+    audioEl.playbackRate = SPEEDS[speedIdx];
+    var p = audioEl.play();
+    if (p && p.catch) p.catch(function () { announce('الصوت مش متاح دلوقتي'); });
+  }
+
+  if (audioEl) {
+    audioEl.addEventListener('playing', function () { syncPlayButtons(); announce('بيتشغل'); });
+    audioEl.addEventListener('pause', function () { syncPlayButtons(); });
+    audioEl.addEventListener('ended', function () {
+      if (playState.id && playState.idx + 1 < playState.list.length) {
+        playState.idx += 1;
+        audioEl.src = playState.list[playState.idx];
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        var p = audioEl.play();
+        if (p && p.catch) p.catch(function () {});
+        return;
+      }
+      playState = { id: null, idx: 0, list: [] };
+      syncPlayButtons();
+      announce('خلص الصوت');
+    });
+    audioEl.addEventListener('error', function () {
+      if (!playState.id) return;
+      playState = { id: null, idx: 0, list: [] };
+      syncPlayButtons();
+      announce('الصوت مش متاح دلوقتي');
+    });
   }
 
   /* ---------- الرئيسية ---------- */
@@ -309,6 +394,13 @@
     back.href = '#/s/' + s.id;
     back.textContent = 'رجوع إلى ' + s.title;
 
+    var dplay = $('dhikr-play');
+    if (dplay) {
+      dplay.dataset.id = item.id;
+      if (hasAudio(item)) { dplay.disabled = false; dplay.setAttribute('aria-pressed', 'false'); }
+      else { dplay.disabled = true; dplay.setAttribute('aria-label', 'الصوت مش متاح للنسخة دي'); }
+    }
+
     var fav = $('dhikr-fav');
     fav.dataset.id = item.id;
     var on = isFav(item.id);
@@ -326,6 +418,7 @@
     }
 
     drawDhikrCounter();
+    syncPlayButtons();
     focusTitle($('view-dhikr'));
   }
 
@@ -473,6 +566,19 @@
       if (!$('view-fav').hidden) renderFav();
       return;
     }
+    var playBtn = e.target.closest ? e.target.closest('.play-btn') : null;
+    if (playBtn) { playItem(playBtn.dataset.id); return; }
+
+    var speedBtn = e.target.closest ? e.target.closest('.speed-btn') : null;
+    if (speedBtn) {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      save(K.speed, speedIdx);
+      if (audioEl) audioEl.playbackRate = SPEEDS[speedIdx];
+      syncPlayButtons();
+      announce('السرعة ' + speedLabel());
+      return;
+    }
+
     var chip = e.target.closest ? e.target.closest('.chips .chip') : null;
     if (chip) {
       tasbih.target = Number(chip.dataset.target);

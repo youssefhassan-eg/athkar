@@ -14,7 +14,7 @@
     tasbih: 'athkar.tasbih.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.2';
+  var BUILD = '1.3';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -187,8 +187,21 @@
     });
   }
 
+  /* ---------- الترحيب ---------- */
+  function greetingText(h) {
+    if (h >= 5 && h < 12) return 'صباح الخير، ربنا يبارك في يومك';
+    if (h >= 12 && h < 18) return 'مساء الخير، يومك طيب';
+    if (h >= 18 && h < 23) return 'مساء الخير، وذكر هادي في آخر اليوم';
+    return 'سهرة هادية، وذكر خفيف على القلب';
+  }
+  function renderGreeting() {
+    var el = $('greeting');
+    if (el) el.textContent = greetingText(new Date().getHours());
+  }
+
   /* ---------- الرئيسية ---------- */
   function renderHome() {
+    renderGreeting();
     var wrap = $('home-sections');
     wrap.innerHTML = '';
     DATA.sections.forEach(function (s) {
@@ -549,7 +562,9 @@
     show('home');
     document.title = 'أذكاري';
     renderHome();
-    focusTitle($('view-home'));
+    var g = $('greeting');
+    if (g) { g.setAttribute('tabindex', '-1'); g.focus(); }
+    else focusTitle($('view-home'));
   }
 
   window.addEventListener('hashchange', route);

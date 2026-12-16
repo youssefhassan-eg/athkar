@@ -14,6 +14,7 @@
   --max:44rem;
 }
 html[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#0d1310;
   --surface:#151e19;
   --text:#eef3ef;
@@ -26,6 +27,7 @@ html[data-theme="dark"]{
 }
 @media (prefers-color-scheme: dark){
   html[data-theme="auto"]{
+    color-scheme:dark;
     --bg:#0d1310;
     --surface:#151e19;
     --text:#eef3ef;
@@ -39,7 +41,7 @@ html[data-theme="dark"]{
 }
 
 *{box-sizing:border-box}
-html{font-size:100%}
+html{font-size:100%;color-scheme:light}
 body{
   margin:0;
   background:var(--bg);
@@ -86,6 +88,8 @@ main{
   padding:1.2em 1em 3em;
 }
 main:focus{outline:none}
+h1:focus{outline:none}
+body{padding-bottom:env(safe-area-inset-bottom)}
 
 h1{font-size:1.7em;line-height:1.4;margin:.4em 0 .3em}
 h2{font-size:1.2em;margin:.2em 0 .6em}

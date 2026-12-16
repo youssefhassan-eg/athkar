@@ -1,5 +1,5 @@
 /* أذكاري — خدمة العمل بدون إنترنت */
-var CACHE = 'athkar-v1';
+var CACHE = 'athkar-v2';
 var ASSETS = [
   './',
   './index.html',

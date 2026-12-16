@@ -14,7 +14,7 @@
     tasbih: 'athkar.tasbih.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '1.4';
+  var BUILD = '1.5';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -287,9 +287,16 @@
     document.title = (item.title || ('الذكر ' + item.n)) + ' — أذكاري';
     $('dhikr-title').textContent = item.title || ('الذكر ' + item.n);
 
-    var meta = repeatLine(item) + ' — ' + s.title + (entry.group && entry.group.title ? ' — ' + entry.group.title : '');
-    if (item.repeatNote) meta += ' (' + item.repeatNote + ')';
-    $('dhikr-meta').textContent = meta;
+    var pill = document.getElementById('dhikr-repeat');
+    if (!pill) {
+      pill = document.createElement('p');
+      pill.id = 'dhikr-repeat';
+      pill.className = 'repeat-pill';
+      var metaEl = $('dhikr-meta');
+      metaEl.parentNode.insertBefore(pill, metaEl);
+    }
+    pill.textContent = repeatLine(item) + (item.repeatNote ? ' — ' + item.repeatNote : '');
+    $('dhikr-meta').textContent = s.title + (entry.group && entry.group.title ? ' — ' + entry.group.title : '');
 
     var instr = $('dhikr-instruction');
     if (item.instruction) { instr.textContent = item.instruction; instr.hidden = false; }

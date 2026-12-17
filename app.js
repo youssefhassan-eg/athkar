@@ -17,7 +17,7 @@
     queue: 'athkar.queue.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '2.4';
+  var BUILD = '2.5';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -334,18 +334,20 @@
     play.dataset.id = item.id;
     if (hasAudio(item)) {
       play.setAttribute('aria-pressed', 'false');
-      play.setAttribute('aria-label', 'تشغيل الصوت');
+      setPlayButton(play, false);
     } else {
       play.disabled = true;
-      play.setAttribute('aria-label', 'الصوت مش متاح للنسخة دي');
+      play.innerHTML = ICON_PLAY;
+      var na = document.createElement('span');
+      na.className = 'sr-only';
+      na.textContent = 'الصوت مش متاح للنسخة دي';
+      play.appendChild(na);
     }
-    play.innerHTML = ICON_PLAY;
 
     var speed = document.createElement('button');
     speed.type = 'button';
     speed.className = 'chip speed-btn';
-    speed.textContent = speedLabel();
-    speed.setAttribute('aria-label', 'سرعة التشغيل ' + speedAria());
+    setSpeedButton(speed);
 
     var fav = document.createElement('button');
     fav.type = 'button';
@@ -353,8 +355,11 @@
     fav.dataset.id = item.id;
     var on = isFav(item.id);
     fav.setAttribute('aria-pressed', on ? 'true' : 'false');
-    fav.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة');
     fav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart-path" d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"></path></svg>';
+    var favLabel = document.createElement('span');
+    favLabel.className = 'sr-only';
+    favLabel.textContent = on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
+    fav.appendChild(favLabel);
 
     actions.appendChild(play);
     actions.appendChild(speed);
@@ -410,6 +415,26 @@
   var playState = { id: null, idx: 0, list: [] };
 
   function hasAudio(item) { return !!(item && item.audio && item.audio.srcs && item.audio.srcs.length); }
+
+  function setPlayButton(btn, playing) {
+    btn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    var label = document.createElement('span');
+    label.className = 'sr-only';
+    label.textContent = playing ? 'إيقاف الصوت' : 'تشغيل الصوت';
+    btn.appendChild(label);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+
+  function setSpeedButton(btn) {
+    btn.innerHTML = '';
+    var lbl = document.createElement('span');
+    lbl.className = 'sr-only';
+    lbl.textContent = 'سرعة التشغيل';
+    var val = document.createElement('span');
+    val.textContent = ' ' + speedLabel();
+    btn.appendChild(lbl);
+    btn.appendChild(val);
+  }
   function speedLabel() { return SPEEDS[speedIdx] + '×'; }
   function speedAria() { return String(SPEEDS[speedIdx]).replace('.', ' فاصلة '); }
 
@@ -417,13 +442,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('.play-btn'), function (b) {
       if (b.disabled) return;
       var on = playState.id && b.dataset.id === playState.id && audioEl && !audioEl.paused;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('aria-label', on ? 'إيقاف الصوت' : 'تشغيل الصوت');
-      b.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+      setPlayButton(b, !!on);
     });
     Array.prototype.forEach.call(document.querySelectorAll('.speed-btn'), function (b) {
-      b.textContent = speedLabel();
-      b.setAttribute('aria-label', 'سرعة التشغيل ' + speedAria());
+      setSpeedButton(b);
     });
   }
 
@@ -603,15 +625,23 @@
     var dplay = $('dhikr-play');
     if (dplay) {
       dplay.dataset.id = item.id;
-      if (hasAudio(item)) { dplay.disabled = false; dplay.setAttribute('aria-pressed', 'false'); }
-      else { dplay.disabled = true; dplay.setAttribute('aria-label', 'الصوت مش متاح للنسخة دي'); }
+      if (hasAudio(item)) { dplay.disabled = false; setPlayButton(dplay, false); }
+      else {
+        dplay.disabled = true;
+        dplay.innerHTML = ICON_PLAY;
+        var na2 = document.createElement('span');
+        na2.className = 'sr-only';
+        na2.textContent = 'الصوت مش متاح للنسخة دي';
+        dplay.appendChild(na2);
+      }
     }
 
     var fav = $('dhikr-fav');
     fav.dataset.id = item.id;
     var on = isFav(item.id);
     fav.setAttribute('aria-pressed', on ? 'true' : 'false');
-    fav.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة');
+    var favText = fav.querySelector('.sr-only');
+    if (favText) favText.textContent = on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
 
     var idx = FLAT.indexOf(entry);
     var next = $('dhikr-next');
@@ -769,7 +799,8 @@
       save(K.favs, favs);
       var on = i === -1;
       fav.setAttribute('aria-pressed', on ? 'true' : 'false');
-      fav.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة');
+      var favSpan = fav.querySelector('.sr-only');
+      if (favSpan) favSpan.textContent = on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
       announce(on ? 'أُضيف إلى المفضلة' : 'أُزيل من المفضلة');
       if (!$('view-fav').hidden) renderFav();
       return;

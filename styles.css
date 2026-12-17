@@ -258,6 +258,14 @@ html[data-theme="light"] progress,html[data-theme="light"] progress::-webkit-pro
 .btn-quiet:hover{border-color:var(--accent)}
 .btn-warn{background:transparent;color:var(--danger);border-color:var(--danger)}
 
+/* متابعة اليوم */
+.day-line{margin:.2em 0 1em;font-weight:700;color:var(--gold)}
+.day-list{list-style:none;padding:0;margin:.4em 0 0}
+.day-list li{padding:.45em 0;border-bottom:1px solid var(--border)}
+.day-list li:last-child{border-bottom:0}
+.day-list .done{color:var(--gold);font-weight:700}
+.day-actions{margin-top:.8em}
+
 /* الإحصائيات */
 .stat-grid{display:grid;gap:.8em;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin-bottom:1.2em}
 .stat{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:.9em 1em;color:var(--card-text)}

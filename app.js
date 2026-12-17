@@ -15,7 +15,7 @@
     speed: 'athkar.speed.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '2.0';
+  var BUILD = '2.1';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -37,7 +37,35 @@
   var tashkeel = read(K.tashkeel, true);
   var waqf = read(K.waqf, false);
 
-  var today = new Date().toISOString().slice(0, 10);
+  /* يوم القاهرة: منتصف الليل بتوقيت القاهرة هو بداية اليوم */
+  function cairoDate(d) {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(d);
+    } catch (e) {
+      var t = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+      return t.toISOString().slice(0, 10);
+    }
+  }
+  function addDays(dateStr, delta) {
+    var p = dateStr.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    d.setUTCDate(d.getUTCDate() + delta);
+    return d.toISOString().slice(0, 10);
+  }
+  function dayLabel(dateStr) {
+    var p = dateStr.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2], 12));
+    try {
+      var wd = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'UTC' }).format(d);
+      var md = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
+      return wd + ' ' + md;
+    } catch (e) { return dateStr; }
+  }
+
+  var today = cairoDate(new Date());
+  if (!stats.days) stats.days = {};
   if (stats.date !== today) { stats.date = today; stats.today = 0; save(K.stats, stats); }
 
   var live = $('live');
@@ -110,6 +138,113 @@
   }
   function isFav(id) { return favs.indexOf(id) !== -1; }
   function isDone(item) { return (counts[item.id] || 0) >= item.repeat; }
+
+  /* ---------- متابعة اليوم ---------- */
+  function dayItems() {
+    var s = sectionById('me');
+    return s ? sectionItems(s) : [];
+  }
+  function sleepItems() {
+    var s = sectionById('sl');
+    return s ? sectionItems(s) : [];
+  }
+  function allDone(list) {
+    return list.length > 0 && list.every(isDone);
+  }
+  function ensureToday() {
+    var now = cairoDate(new Date());
+    if (now !== today) { today = now; stats.date = now; stats.today = 0; }
+    refreshDay();
+  }
+  function refreshDay() {
+    if (!stats.days) stats.days = {};
+    if (allDone(dayItems())) stats.days[today] = true;
+    else delete stats.days[today];
+    save(K.stats, stats);
+  }
+  function streakCount() {
+    var days = stats.days || {};
+    var cur = today;
+    if (!days[cur]) cur = addDays(cur, -1);
+    var n = 0;
+    while (days[cur]) { n += 1; cur = addDays(cur, -1); }
+    return n;
+  }
+  function daysLabel(n) {
+    if (n === 0) return 'مفيش تتابع لسه';
+    if (n === 1) return 'متتابع يوم واحد';
+    if (n === 2) return 'متتابع يومين';
+    if (n <= 10) return 'متتابع ' + n + ' أيام';
+    return 'متتابع ' + n + ' يوم';
+  }
+  function renderDayBlock() {
+    var block = $('day-block');
+    var home = $('home-day');
+    var list = dayItems();
+    var done = list.filter(isDone).length;
+    var complete = allDone(list);
+    var streak = streakCount();
+
+    if (home) {
+      home.textContent = complete
+        ? 'أذكار النهاردة: خلصتها — ' + daysLabel(streak)
+        : 'أذكار النهاردة: لسه — فاضل ' + (list.length - done) + ' من ' + list.length + ' — ' + daysLabel(streak);
+    }
+    if (!block) return;
+
+    block.innerHTML = '';
+
+    var p = document.createElement('p');
+    p.className = 'status';
+    p.textContent = complete
+      ? 'أذكار النهاردة: خلصتها كلها'
+      : 'أذكار النهاردة: لسه، فاضل ' + (list.length - done) + ' من ' + list.length + ' ذكر';
+    block.appendChild(p);
+
+    var s2 = document.createElement('p');
+    s2.textContent = daysLabel(streak);
+    block.appendChild(s2);
+
+    var sleep = sleepItems();
+    var sleepDone = allDone(sleep);
+    var p3 = document.createElement('p');
+    p3.textContent = 'أذكار النوم: ' + (sleepDone ? 'خلصتها' : 'لسه');
+    block.appendChild(p3);
+
+    var h = document.createElement('h3');
+    h.className = 'group-title';
+    h.textContent = 'آخر ٧ أيام';
+    block.appendChild(h);
+
+    var ul = document.createElement('ul');
+    ul.className = 'day-list';
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(today, -i);
+      var li = document.createElement('li');
+      var state = (stats.days && stats.days[d]) ? 'خلصتها' : 'لسه';
+      li.textContent = (i === 0 ? 'النهاردة ' : '') + dayLabel(d) + ' — ' + state;
+      if (state === 'خلصتها') li.className = 'done';
+      ul.appendChild(li);
+    }
+    block.appendChild(ul);
+
+    var actions = document.createElement('p');
+    actions.className = 'day-actions';
+    var clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'btn btn-quiet';
+    clear.textContent = 'مسح سجل الأيام';
+    clear.addEventListener('click', function () {
+      if (!window.confirm('مسح سجل الأيام كلها؟ العدادات هتفضل زي ما هي.')) return;
+      stats.days = {};
+      save(K.stats, stats);
+      refreshDay();
+      renderDayBlock();
+      announce('اتمسح سجل الأيام');
+    });
+    actions.appendChild(clear);
+    block.appendChild(actions);
+  }
 
   /* ---------- كارت ذكر ---------- */
   function dhikrCard(entry) {
@@ -305,7 +440,9 @@
 
   /* ---------- الرئيسية ---------- */
   function renderHome() {
+    ensureToday();
     renderGreeting();
+    renderDayBlock();
     var wrap = $('home-sections');
     wrap.innerHTML = '';
     DATA.sections.forEach(function (s) {
@@ -358,6 +495,7 @@
       if (!window.confirm('تصفير عدادات قسم «' + s.title + '»؟')) return;
       sectionItems(s).forEach(function (it) { delete counts[it.id]; });
       save(K.progress, counts);
+      refreshDay();
       renderSection(s);
       announce('تم تصفير عدادات القسم');
     };
@@ -471,6 +609,8 @@
 
   /* ---------- الإحصائيات ---------- */
   function renderStats() {
+    ensureToday();
+    renderDayBlock();
     show('stats');
     document.title = 'الإحصائيات — أذكاري';
     var body = $('stats-body');
@@ -625,6 +765,7 @@
     c += 1;
     counts[item.id] = c;
     save(K.progress, counts);
+    refreshDay();
     drawDhikrCounter();
     announce(c >= item.repeat ? ('تم، ' + c + ' من ' + item.repeat) : String(c));
   });
@@ -634,6 +775,7 @@
     if (!window.confirm('تصفير عداد هذا الذكر؟')) return;
     delete counts[current.item.id];
     save(K.progress, counts);
+    refreshDay();
     drawDhikrCounter();
     announce('تم تصفير العداد');
   });
@@ -650,6 +792,7 @@
     stats.date = today;
     save(K.progress, counts);
     save(K.tasbih, tasbih);
+    refreshDay();
     save(K.stats, stats);
   }
 

@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 # لازم تعمل KV namespace وتاخد الـid وتحطه هنا (خطوة واحدة في الكونسول أو بالأمر)
 [[kv_namespaces]]
 binding = "ATHKAR"
-id = "PUT_KV_NAMESPACE_ID_HERE"
+id = "7e05f465d89c41dc899d76b84adbab93"
 
 [vars]
 ALLOWED_ORIGIN = "https://yousefhassan-eg.github.io"

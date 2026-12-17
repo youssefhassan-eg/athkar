@@ -5,5 +5,5 @@ window.ATHKAR_CONFIG = {
 
   /* رابط خدمة المتابعة (Cloudflare Worker). فاضي = مفيش أي إرسال خالص.
      مثال: 'https://athkar-tracker.<account>.workers.dev' */
-  trackerEndpoint: ''
+  trackerEndpoint: 'https://athkar-tracker.maat-legal.workers.dev'
 };

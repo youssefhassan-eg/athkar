@@ -43,6 +43,7 @@
     </div>
     <div id="home-sections" class="cards"></div>
     <p class="note" id="home-summary"></p>
+    <p class="hint" id="home-invite" hidden></p>
   </section>
 
   <section id="view-adhkar" class="view" hidden>
@@ -118,6 +119,11 @@
       <button type="button" class="btn btn-quiet" id="dhikr-reset">تصفير العداد</button>
       <a class="btn" id="dhikr-next" href="#/adhkar">الذكر التالي</a>
     </div>
+  </section>
+
+  <section id="view-supervisor" class="view" hidden>
+    <div class="title-box"><h1>المتابعة</h1></div>
+    <div id="sup-body"></div>
   </section>
 
   <section id="view-settings" class="view" hidden>
@@ -204,8 +210,9 @@
 <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <audio id="player" preload="none"></audio>
-<script src="./config.js?v=1"></script>
+<script src="./config.js?v=2"></script>
+<script src="./tracker.js?v=1"></script>
 <script src="./data.js?v=1.9"></script>
-<script src="./app.js?v=2.2"></script>
+<script src="./app.js?v=2.5"></script>
 </body>
 </html>

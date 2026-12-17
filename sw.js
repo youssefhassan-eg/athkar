@@ -1,14 +1,15 @@
 /* أذكاري — خدمة العمل بدون إنترنت */
-var CACHE = 'athkar-v18';
+var CACHE = 'athkar-v21';
 var AUDIO = 'athkar-audio-v1';
 var AUDIO_HOSTS = ['everyayah.com', 'www.hisnmuslim.com'];
 var ASSETS = [
   './',
   './index.html',
   './styles.css?v=1.11',
-  './app.js?v=2.1',
+  './app.js?v=2.5',
   './data.js?v=1.9',
-  './config.js?v=1',
+  './config.js?v=2',
+  './tracker.js?v=1',
   './privacy.html',
   './manifest.webmanifest',
   './icons/icon-192.png',

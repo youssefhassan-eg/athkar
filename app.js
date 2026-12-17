@@ -13,9 +13,11 @@
     waqf: 'athkar.waqf.v1',
     tasbih: 'athkar.tasbih.v1',
     speed: 'athkar.speed.v1',
+    person: 'athkar.person.v1',
+    queue: 'athkar.queue.v1',
     stats: 'athkar.stats.v1'
   };
-  var BUILD = '2.1';
+  var BUILD = '2.4';
 
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
@@ -70,6 +72,47 @@
 
   var live = $('live');
   var current = null;
+
+  /* ---------- المتابعة: معرّف الشخص ولينك المشرف ---------- */
+  var person = read(K.person, null);
+  var supIds = null;
+  var queue = read(K.queue, []) || [];
+  var TRK = window.TRACKER || null;
+
+  if (TRK) {
+    var urlPerson = TRK.parsePersonId(location.search);
+    if (urlPerson) { person = urlPerson; save(K.person, person); }
+    supIds = TRK.parseSupervisor(location.search);
+  }
+
+  function trackerEndpoint() {
+    var cfg = window.ATHKAR_CONFIG || {};
+    return cfg.trackerEndpoint || '';
+  }
+
+  var flushing = false;
+
+  function flushQueue() {
+    if (!TRK || !person || flushing) return;
+    var ep = trackerEndpoint();
+    if (!ep || !queue.length) return;
+    flushing = true;
+    TRK.flush(queue, { endpoint: ep, person: person }).then(function (r) {
+      if (r && typeof r.left === 'number') {
+        var sentCount = queue.length - r.left;
+        if (sentCount > 0) {
+          if (!stats.sent) stats.sent = {};
+          queue.slice(0, sentCount).forEach(function (en) { stats.sent[en.date] = true; });
+          save(K.stats, stats);
+        }
+        queue = queue.slice(sentCount);
+        save(K.queue, queue);
+      }
+      flushing = false;
+    }).catch(function () { flushing = false; });
+  }
+
+  window.addEventListener('online', function () { flushQueue(); });
 
   /* ---------- فهرسة ---------- */
   var FLAT = [];
@@ -158,9 +201,15 @@
   }
   function refreshDay() {
     if (!stats.days) stats.days = {};
-    if (allDone(dayItems())) stats.days[today] = true;
+    var complete = allDone(dayItems());
+    if (complete) stats.days[today] = true;
     else delete stats.days[today];
     save(K.stats, stats);
+    if (complete && person && TRK && !(stats.sent && stats.sent[today])) {
+      queue = TRK.enqueue(queue, { date: today });
+      save(K.queue, queue);
+      flushQueue();
+    }
   }
   function streakCount() {
     var days = stats.days || {};
@@ -441,6 +490,15 @@
   /* ---------- الرئيسية ---------- */
   function renderHome() {
     ensureToday();
+    var invite = $('home-invite');
+    if (invite) {
+      var standalone = false;
+      try {
+        standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+      } catch (e) {}
+      invite.hidden = standalone;
+      invite.textContent = standalone ? '' : 'لو حابب، ضيف الصفحة على الشاشة الرئيسية من زر المشاركة في سفاري، عشان تفتح بسرعة من غير ما تدور عليها. مش شرط عشان التطبيق يشتغل.';
+    }
     renderGreeting();
     renderDayBlock();
     var wrap = $('home-sections');
@@ -809,6 +867,100 @@
     announce('تم تصفير كل العدادات');
   });
 
+  /* ---------- شاشة المتابعة ---------- */
+  function supDayLabel(dateStr) {
+    var p = dateStr.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2], 12));
+    try {
+      var wd = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'UTC' }).format(d);
+      var md = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
+      return wd + ' ' + md;
+    } catch (e) { return dateStr; }
+  }
+
+  function renderSupervisor() {
+    show('supervisor');
+    document.title = 'المتابعة — أذكاري';
+    var body = $('sup-body');
+    body.innerHTML = '';
+    if (!supIds || !supIds.length) {
+      var p0 = document.createElement('p');
+      p0.textContent = 'اللينك ده مش لينك متابعة. اطلب اللينك الصح من صاحب التطبيق.';
+      body.appendChild(p0);
+      focusTitle($('view-supervisor'));
+      return;
+    }
+    var ep = trackerEndpoint();
+    var p1 = document.createElement('p');
+    p1.className = 'hint';
+    p1.textContent = 'بيانات الأيام بس: خلص اليوم ولا لأ. مفيش أي تفاصيل عن الأذكار.';
+    body.appendChild(p1);
+
+    if (!ep) {
+      var p2 = document.createElement('p');
+      p2.textContent = 'خدمة المتابعة مش مفعّلة عند صاحب التطبيق، فمفيش بيانات تتقرا.';
+      body.appendChild(p2);
+      focusTitle($('view-supervisor'));
+      return;
+    }
+
+    var loading = document.createElement('p');
+    loading.textContent = 'بجيب البيانات...';
+    body.appendChild(loading);
+
+    var fetches = supIds.map(function (id) {
+      return fetch(ep.replace(/\/$/, '') + '/status?id=' + encodeURIComponent(id))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    });
+
+    Promise.all(fetches).then(function (results) {
+      body.innerHTML = '';
+      results.forEach(function (remote, idx) {
+        var card = document.createElement('section');
+        card.className = 'card';
+        var h = document.createElement('h2');
+        h.textContent = 'متابَع ' + (idx + 1) + ' — ' + supIds[idx].slice(-4);
+        card.appendChild(h);
+
+        var sum = TRK ? TRK.summarize(remote, today) : null;
+        if (!sum) {
+          var err = document.createElement('p');
+          err.textContent = 'مش قادر أجيب بيانات الشخص ده دلوقتي. جرّب تحدّث الصفحة.';
+          card.appendChild(err);
+          body.appendChild(card);
+          return;
+        }
+
+        var l1 = document.createElement('p');
+        l1.className = 'status';
+        l1.textContent = sum.doneToday ? 'خلص النهاردة: أيوه' : 'خلص النهاردة: لأ';
+        card.appendChild(l1);
+
+        var l2 = document.createElement('p');
+        l2.textContent = daysLabel(sum.streak);
+        card.appendChild(l2);
+
+        var h3 = document.createElement('h3');
+        h3.className = 'group-title';
+        h3.textContent = 'آخر ٧ أيام';
+        card.appendChild(h3);
+
+        var ul = document.createElement('ul');
+        ul.className = 'day-list';
+        sum.last7.forEach(function (row, i) {
+          var li = document.createElement('li');
+          li.textContent = (i === 0 ? 'النهاردة ' : '') + supDayLabel(row.date) + ' — ' + (row.done ? 'خلص' : 'لأ');
+          if (row.done) li.className = 'done';
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+        body.appendChild(card);
+      });
+      focusTitle($('view-supervisor'));
+    });
+  }
+
   /* ---------- التوجيه ---------- */
   function setTab(name) {
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
@@ -821,6 +973,7 @@
     var hash = location.hash || '#/';
     var m;
 
+    if (hash === '#/supervisor') { setTab(null); renderSupervisor(); return; }
     if (hash === '#/settings') { setTab(null); renderSettings(); return; }
     if (hash === '#/tasbih') { setTab('tasbih'); renderTasbih(); return; }
     if (hash === '#/stats') { setTab('stats'); renderStats(); return; }
@@ -859,11 +1012,14 @@
   applyScale(scale);
   drawTasbih();
 
-  if (!location.hash || location.hash === '#' || location.hash === '#/') {
+  if (supIds) {
+    if (location.hash !== '#/supervisor') location.replace('#/supervisor');
+  } else if (!location.hash || location.hash === '#' || location.hash === '#/') {
     if (startTab && startTab !== 'home') location.replace('#/' + startTab);
     else location.replace('#/');
   }
   route();
+  flushQueue();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

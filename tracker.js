@@ -12,6 +12,9 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  var G = (typeof self !== 'undefined' && self) ? self
+        : (typeof globalThis !== 'undefined' ? globalThis : {});
+
   var ID_RE = /^[a-f0-9]{32}$/;
   var CB_RE = /^[A-Za-z_$][A-Za-z0-9_$]{0,60}$/;
 
@@ -91,12 +94,12 @@
         if (done) return;
         done = true;
         if (timer) clearTimeout(timer);
-        try { delete root[cbName]; } catch (e) { root[cbName] = undefined; }
+        try { delete G[cbName]; } catch (e) { G[cbName] = undefined; }
         if (script && script.parentNode) script.parentNode.removeChild(script);
         resolve(result);
       }
 
-      root[cbName] = function (data) {
+      G[cbName] = function (data) {
         if (data && typeof data === 'object') finish({ ok: true, data: data });
         else finish({ ok: false, reason: 'network' });
       };

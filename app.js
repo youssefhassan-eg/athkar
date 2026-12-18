@@ -912,6 +912,11 @@
     } catch (e) { return dateStr; }
   }
 
+  function arDigits(n) {
+    var ar = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return String(n).replace(/[0-9]/g, function (d) { return ar[Number(d)]; });
+  }
+
   function renderSupervisor() {
     show('supervisor');
     document.title = 'المتابعة — أذكاري';
@@ -951,7 +956,7 @@
       var card = document.createElement('section');
       card.className = 'card';
       var h = document.createElement('h2');
-      h.textContent = (names[idx] ? names[idx] : 'متابَع ' + (idx + 1));
+      h.textContent = (names[idx] ? names[idx] : 'متابَع ' + arDigits(idx + 1));
       card.appendChild(h);
       var slot = document.createElement('div');
       card.appendChild(slot);
